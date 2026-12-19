@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toybox Worlds</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #ffffff;
+    --ink: #1d1b16;
+    --muted: #6b665b;
+    --line: #dcd6c8;
+    --red: #d8473a;
+    --blue: #2f6fd0;
+    --yellow: #e8b420;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15161a;
+      --card: #1f2127;
+      --ink: #f1eee6;
+      --muted: #a29d90;
+      --line: #32353d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  .stripes { display: flex; height: 10px; }
+  .stripes span { flex: 1; }
+  .stripes span:nth-child(1) { background: var(--red); }
+  .stripes span:nth-child(2) { background: var(--blue); }
+  .stripes span:nth-child(3) { background: var(--yellow); }
+  main {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 32px;
+    flex: 1;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .sub { margin: 0 0 32px; color: var(--muted); }
+  a.build {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 8px solid var(--blue);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+  a.build.test { border-left-color: var(--yellow); }
+  a.build:active { transform: scale(0.99); }
+  .name { font-size: 22px; font-weight: 700; }
+  .what { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .status {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+  footer {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px 28px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <h1>Toybox Worlds</h1>
+  <p class="sub">Three-field card battler</p>
+
+  <a class="build" href="play/">
+    <div class="name">Play</div>
+    <div class="what">The current approved build.</div>
+    <span class="status">No build yet</span>
+  </a>
+
+  <a class="build test" href="test/">
+    <div class="name">Test build</div>
+    <div class="what">New changes land here first. May be rough.</div>
+    <span class="status">No build yet</span>
+  </a>
+</main>
+<footer>The game is large, so the first load can take a moment.</footer>
+</body>
+</html>
